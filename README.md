@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/cover.png" width="100%" alt="Naruto Blazing reinforcement learning game agent">
+</p>
+
 # Learning to Stall in a Naruto Blazing Battle Simulator
 
 This is my CS 5180 Reinforcement Learning project. I built a turn-based battle simulator inspired by the mobile game *Naruto Shippuden: Ultimate Ninja Blazing* and trained deep RL agents on it to see whether they would find **stalling** on their own.
