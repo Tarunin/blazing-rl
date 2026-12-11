@@ -94,7 +94,7 @@ report_figs.py  figures for the report
 poster.py       showcase poster panels
 runs/           configs, training metrics and evaluation summaries for every run
 gifs/ plots/    rendered episodes and figures
-report/         LaTeX source of the report (IEEE format)
+report/         reference list and figures for the report
 posters/        poster panels as PDF and PNG
 ```
 
@@ -133,9 +133,5 @@ python road_eval.py
 python plots.py --runs runs/ppo_jitter runs/pdqn_jitter --mode jitter
 python report_figs.py
 ```
-
-## Report
-
-The full write-up is in `report/main.tex`, with the forced-kill test, the controls and the cases where the agents fail.
 
 This is a fan project for a course and is not affiliated with the makers of Naruto Blazing.
