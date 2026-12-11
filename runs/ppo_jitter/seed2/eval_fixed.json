@@ -1,0 +1,59 @@
+{
+  "episodes": 1,
+  "clear_rate": 1.0,
+  "outcomes": {
+    "clear": 1,
+    "wipe": 0,
+    "timeout": 0
+  },
+  "maps_reached": {
+    "1": 0,
+    "2": 0,
+    "3": 1
+  },
+  "turns_to_clear": [
+    65.0,
+    0.0,
+    1
+  ],
+  "episode_turns": [
+    65.0,
+    0.0,
+    1
+  ],
+  "return": [
+    16.40899598393574,
+    0.0,
+    1
+  ],
+  "damage_taken_per_enemy_phase": [
+    1889.904761904762,
+    0.0,
+    1
+  ],
+  "boss_entry_chakra_all": [
+    9.333333333333334,
+    0.0,
+    1
+  ],
+  "boss_entry_chakra_field": [
+    9.333333333333334,
+    0.0,
+    1
+  ],
+  "tank_rate": [
+    0.275,
+    0.0,
+    1
+  ],
+  "allies_per_area_attack": [
+    2.0,
+    0.0,
+    1
+  ],
+  "switches": [
+    27.0,
+    0.0,
+    1
+  ]
+}
