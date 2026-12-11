@@ -14,12 +14,12 @@ Conditions per learned seed:
 Per episode it tracks: full clear, maps cleared, bosses beaten, chakra on the field when
 each boss appears, chakra when each map starts, and stall turns per loop.
 
-    python road_eval.py                                      # defaults below
-    python road_eval.py --runs runs/ppo_mixed_10M runs/ppo_road3_ft --episodes 100
-    python road_eval.py --conditions normal --workers 8
+    python -m analysis.road_eval                                      # defaults below
+    python -m analysis.road_eval --runs runs/ppo_mixed_10M runs/ppo_road3_ft --episodes 100
+    python -m analysis.road_eval --conditions normal --workers 8
 
 Per-job JSONs go to runs/road_eval/<run>/seed<k>_<mode>_<condition>.json and are reused
-(--force redoes them). Writes summary.json / summary.md there and plots/road_*.png.
+(--force redoes them). Writes summary.json / summary.md there and media/plots/road_*.png.
 """
 
 import argparse
@@ -30,8 +30,8 @@ from pathlib import Path
 
 import numpy as np
 
-from final_eval import BASE_STYLE, LABELS, RUN_STYLE, eval_seeds, load_agent, mean_ci, run_cfg
-from stall_test import kill_option
+from analysis.final_eval import BASE_STYLE, LABELS, RUN_STYLE, eval_seeds, load_agent, mean_ci, run_cfg
+from analysis.stall_test import kill_option
 
 SETTINGS = {
     "runs": ["runs/ppo_jitter", "runs/pdqn_jitter", "runs/ppo_mixed_10M", "runs/pdqn_mixed_10M",
@@ -47,7 +47,7 @@ SETTINGS = {
     "workers": 14,
     "reach_margin": 0.9,
     "out": "runs/road_eval",
-    "plots": "plots",
+    "plots": "media/plots",
 }
 
 ROAD_LABELS = {**LABELS, "ppo_road3_ft": "PPO road (warm start)", "ppo_road3_ft_nolate": "PPO road (warm, no late starts)",
@@ -248,7 +248,7 @@ def plot_survival(summary, modes, names, path, heading):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from plots import GRID, INK, INK_2, SURFACE, style
+    from analysis.plots import GRID, INK, INK_2, SURFACE, style
 
     names = [n for n in names if n in summary]
     if not names:
@@ -296,7 +296,7 @@ def plot_bars(summary, mode, names, path, loops):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from plots import GRID, INK, INK_2, SURFACE, style
+    from analysis.plots import GRID, INK, INK_2, SURFACE, style
 
     names = [n for n in names if n in summary and mode in summary[n]]
     if not names:

@@ -244,7 +244,7 @@ class BattleEngine:
             self.stats["boss_kill_turns"].append(self.turn)
             # only when another map follows, so a normal 3-map stage has no bonus
             if self.map_idx + 1 < len(self.stage["maps"]):
-                self.bonus_turns = c.get("road", {}).get("boss_bonus_turns", 0)
+                self.bonus_turns = c["road"]["boss_bonus_turns"]
 
         progress = self._check_progress()
         info["progress"] = progress

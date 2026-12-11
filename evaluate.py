@@ -2,9 +2,9 @@
 Evaluate an agent on the Blazing env and print the behavior metrics.
 
     python evaluate.py --agent random --episodes 200
-    python evaluate.py --agent greedy_secret --episodes 1 --gif gifs/greedy_secret.gif
+    python evaluate.py --agent greedy_secret --episodes 1 --gif media/gifs/greedy_secret.gif
     python evaluate.py --agent greedy_ninjutsu --episodes 100 --mode procedural --shuffle
-    python evaluate.py --agent ppo --checkpoint runs/ppo_jitter/seed0/best.pt --mode fixed --episodes 1 --gif gifs/ppo.gif
+    python evaluate.py --agent ppo --checkpoint runs/ppo_jitter/seed0/best.pt --mode fixed --episodes 1 --gif media/gifs/ppo.gif
 """
 
 import argparse
@@ -148,7 +148,8 @@ def main():
             print(f"saved {len(frames)} frames to {args.gif}")
 
     s = summarize(episodes)
-    print_summary(f"{args.agent} ({cfg['variation']['mode']}{', shuffled lineup' if cfg['variation']['shuffle_lineup'] else ''})", s)
+    shuffled = ", shuffled lineup" if cfg["variation"]["shuffle_lineup"] else ""
+    print_summary(f"{args.agent} ({cfg['variation']['mode']}{shuffled})", s)
     if args.json:
         Path(args.json).parent.mkdir(parents=True, exist_ok=True)
         Path(args.json).write_text(json.dumps(s, indent=2))

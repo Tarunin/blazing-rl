@@ -4,7 +4,9 @@ Single entry point for training.
     python train.py --algo ppo --seed 0 --mode jitter --steps 1000000
     python train.py --algo ppo --seed 0 --mode procedural --shuffle --resume
 
-Writes to runs/<algo>_<mode>[_shuffle]/seed<k>/:
+Writes to runs/<name>/seed<k>/, where <name> is <algo>_<mode> plus a suffix for each
+option that changes the setup (_shuffle, _limited, _rel, _noheal, _ckreset, _road3, _late,
+_rf, _ft):
     config.json    the exact config used
     metrics.jsonl  one row per evaluation (training stats + eval metrics)
     latest.pt      for resuming, best.pt  best eval score so far
@@ -74,9 +76,6 @@ def make_evaluator(cfg):
     return evaluate
 
 
-ALREADY_RUNNING = 3  # exit code meaning another process already owns this run
-
-
 def lock_run(run_dir):
     """
     Hold an OS lock on run_dir/.lock for the life of this process. The OS drops it if
@@ -93,8 +92,7 @@ def lock_run(run_dir):
             import fcntl
             fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
-        print(f"{run_dir} is already being trained by another process", flush=True)
-        sys.exit(ALREADY_RUNNING)
+        sys.exit(f"{run_dir} is already being trained by another process")
     return f
 
 
@@ -121,7 +119,8 @@ def main():
                     help="control: chakra resets at every map change, so stalling for chakra is pointless")
     ap.add_argument("--loops", type=int, default=None, help="road: number of 3-map loops (default 1 = normal stage)")
     ap.add_argument("--late-start", type=float, default=0.0, help="road: share of training episodes starting at a later loop")
-    ap.add_argument("--road-features", action="store_true", help="add loops left, final-loop flag and bonus turns to the observation")
+    ap.add_argument("--road-features", action="store_true",
+                    help="add loops left, final-loop flag and bonus turns to the observation")
     ap.add_argument("--init-from", default=None,
                     help="PPO checkpoint to warm start from, {seed} is filled in (new obs inputs get zero weights)")
     ap.add_argument("--run-dir", default=None)
@@ -147,11 +146,19 @@ def main():
         if not Path(args.init_from).exists():
             sys.exit(f"warm start checkpoint {args.init_from} not found")
     steps = cfg["experiment"]["total_env_steps"] if args.steps is None else args.steps
-    limited = cfg["field"]["movement"] == "limited"
-    rel = cfg["observation"]["relational"]
-    name = f"{args.algo}_{mode}{'_shuffle' if shuffle else ''}{'_limited' if limited else ''}{'_rel' if rel else ''}{'' if cfg['reward']['count_healing'] else '_noheal'}{'_ckreset' if cfg['episode']['reset_chakra_on_map_change'] else ''}"
     loops = cfg["road"]["loops"]
-    name += (f"_road{loops}" if loops > 1 else "") + ("_late" if args.late_start > 0 else "")         + ("_rf" if cfg["observation"]["road_features"] else "") + ("_ft" if args.init_from else "")
+    suffixes = [
+        ("_shuffle", shuffle),
+        ("_limited", cfg["field"]["movement"] == "limited"),
+        ("_rel", cfg["observation"]["relational"]),
+        ("_noheal", not cfg["reward"]["count_healing"]),
+        ("_ckreset", cfg["episode"]["reset_chakra_on_map_change"]),
+        (f"_road{loops}", loops > 1),
+        ("_late", args.late_start > 0),
+        ("_rf", cfg["observation"]["road_features"]),
+        ("_ft", args.init_from is not None),
+    ]
+    name = f"{args.algo}_{mode}" + "".join(s for s, on in suffixes if on)
     run_dir = Path(args.run_dir or Path(cfg["experiment"]["log_dir"]) / name / f"seed{args.seed}")
     run_dir.mkdir(parents=True, exist_ok=True)
     lock = lock_run(run_dir)  # noqa: F841 (kept open until exit)

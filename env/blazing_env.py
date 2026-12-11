@@ -85,7 +85,8 @@ class BlazingEnv(gym.Env):
         lineup = options.get("lineup", lineup)
         # late start (training only): drop into a later loop of the road with random chakra,
         # so late-road situations show up long before the agent can survive that far
-        late = stage.get("loops", 1) > 1 and self.cfg.get("road", {}).get("late_start_prob", 0.0) > 0             and self.np_random.random() < self.cfg["road"]["late_start_prob"]
+        p_late = self.cfg["road"]["late_start_prob"]
+        late = stage.get("loops", 1) > 1 and p_late > 0 and self.np_random.random() < p_late
         if late:
             stage = cut_road(stage, int(self.np_random.integers(1, stage["loops"])))
         self._check_fits(stage)

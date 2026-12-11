@@ -150,10 +150,6 @@ class PPOAgent:
         mv = np.clip(mv.numpy(), -1, 1).astype(np.float32)
         return [{"switch": int(sw[i]), "attack": int(at[i]), "move": mv[i]} for i in range(len(obs))]
 
-    @torch.no_grad()
-    def state_value(self, obs):
-        return float(self.net.value(torch.as_tensor(obs, dtype=torch.float32)[None]))
-
 
 def to_env_action(sw, at, mv):
     return {"switch": int(sw), "attack": int(at), "move": np.clip(mv, -1.0, 1.0).astype(np.float32)}
@@ -192,8 +188,8 @@ def train_ppo(cfg, seed, total_steps, run_dir, evaluator, log, resume=None, init
         atomic_save({"model": net.state_dict(), "optim": opt.state_dict(), "obs_dim": obs_dim,
                     "hidden": p["hidden_sizes"], "log_std_init": p["log_std_init"], "step": step,
                     "updates": n_updates, "best_score": best_score, "episodes": ep_count,
-                    "seed": seed, "obs_relational": cfg["observation"].get("relational", False),
-                    "obs_road": cfg["observation"].get("road_features", False),
+                    "seed": seed, "obs_relational": cfg["observation"]["relational"],
+                    "obs_road": cfg["observation"]["road_features"],
                     **(extra or {})}, path)
 
     # training seeds live far above the eval seeds, and a resumed run starts a fresh stream

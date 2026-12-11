@@ -1,10 +1,10 @@
 """
 A4 poster panels for the showcase, one sheet per panel, drawn straight from the result JSONs.
 
-    python poster.py              # every panel
-    python poster.py --only 4     # one panel
+    python -m analysis.poster              # every panel
+    python -m analysis.poster --only 4     # one panel
 
-Writes posters/panel_<n>_<name>.pdf (for printing) and .png (preview).
+Writes media/posters/panel_<n>_<name>.pdf (for printing) and .png (preview).
 The fonts are big because the sheets are read from a step or two away.
 """
 
@@ -23,17 +23,17 @@ from PIL import Image
 
 BOOK = None  # PdfPages collecting every sheet when all panels are drawn
 
-from plots import GRID, INK, INK_2, SURFACE
+from analysis.plots import GRID, INK, INK_2, SURFACE
 
 SETTINGS = {
-    "out": "posters",
+    "out": "media/posters",
     "size": (8.27, 11.69),  # A4 portrait, inches
     "dpi_png": 110,
     "stall_summary": "runs/stall_test/summary.json",
     "final_summary": "runs/final_eval/summary.json",
     "road_summary": "runs/road_eval/summary.json",
-    "game_gif": ("gifs/ppo_stage1.gif", 73),  # boss map, one grunt left alive, everyone charged
-    "road_gif": ("gifs/road9_ppo_road3_ft.gif", 150),
+    "game_gif": ("media/gifs/ppo_stage1.gif", 73),  # boss map, one grunt left alive, everyone charged
+    "road_gif": ("media/gifs/road9_ppo_road3_ft.gif", 150),
     "author": "Tarun Sethi   |   CS 5180 Reinforcement Learning   |   Northeastern University",
 }
 ACCENT = "#2a78d6"
@@ -212,7 +212,7 @@ def panel_title(num=1):
              fontsize=16, color=ACCENT, va="top", linespacing=1.35)
     fig.text(0.07, 0.69, SETTINGS["author"], fontsize=11.5, color=INK_2, va="top")
     fig.add_artist(plt.Line2D([0.07, 0.93], [0.665, 0.665], color=GRID, linewidth=1.2))
-    y = text_block(fig, 0.07, 0.635, [
+    text_block(fig, 0.07, 0.635, [
         ("The expert trick", "Good players keep the last weak enemy of a map alive on purpose. Every extra turn "
                              "charges chakra, so the team walks into the boss fight with enough chakra for its "
                              "strongest attacks. Players call it stalling."),
@@ -373,6 +373,8 @@ def panel_controls(num=6):
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, frameon=False, fontsize=12)
 
     lim, main = f["ppo_jitter_limited_5M"], f["ppo_jitter"]
+    dmg = "damage_taken_per_enemy_phase"
+    dmg_ratio = main["jitter"][dmg]["mean"] / lim["jitter"][dmg]["mean"]
     gs, gj = f["greedy_secret"], f["ppo_jitter"]
     noheal = s["ppo_jitter_noheal"]["jitter"]["clear_rate"]["nostall_all"]["mean"]
     text_block(fig, 0.07, 0.44, [
@@ -381,7 +383,7 @@ def panel_controls(num=6):
         ("Relational observation", "Extra features (who each enemy will hit, type matchups): no gain. The plain "
                                    "vector was enough."),
         ("Limited movement", "Enemies walk slower than allies, so the agent learns to kite instead: "
-                             f"{main['jitter']['damage_taken_per_enemy_phase']['mean'] / lim['jitter']['damage_taken_per_enemy_phase']['mean']:.0f}x "
+                             f"{dmg_ratio:.0f}x "
                              "less damage per enemy turn and less need to stall. It does not transfer to new "
                              f"stages ({100 * lim['procedural']['clear_rate']['mean']:.0f}%)."),
         ("Honest result: tanking", "Type-aware tanking was not learned. Hits taken by the type-advantaged unit: "

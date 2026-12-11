@@ -143,7 +143,7 @@ def cut_road(stage, first_loop):
 def episode_setup(base_stage, rng, cfg, units):
     """(stage, lineup) for one episode, following config["variation"] and config["road"]."""
     v = cfg["variation"]
-    loops = cfg.get("road", {}).get("loops", 1)
+    loops = cfg["road"]["loops"]
     if v["mode"] == "mixed":
         home = rng.random() < v["mixed_jitter_frac"]
         kind = "jitter" if home else "procedural"

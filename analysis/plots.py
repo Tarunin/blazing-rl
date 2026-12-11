@@ -1,8 +1,8 @@
 """
 Learning curves and baseline comparisons.
 
-    python plots.py --runs runs/ppo_jitter --mode jitter
-    python plots.py --runs runs/ppo_jitter runs/pdqn_jitter --mode jitter --out plots/jitter
+    python -m analysis.plots --runs runs/ppo_jitter --mode jitter
+    python -m analysis.plots --runs runs/ppo_jitter runs/pdqn_jitter --mode jitter --out media/plots/jitter
 
 Reads runs/<name>/seed*/metrics.jsonl (mean over seeds, band = min to max) and
 runs/baselines/<agent>_<mode>.json for the flat baseline lines.
@@ -136,7 +136,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", nargs="+", required=True, help="run folders, each holding seed*/metrics.jsonl")
     ap.add_argument("--mode", default="jitter", help="which baseline JSONs to draw")
-    ap.add_argument("--out", default="plots")
+    ap.add_argument("--out", default="media/plots")
     ap.add_argument("--smooth", type=int, default=3)
     ap.add_argument("--baselines", default="runs/baselines", help="folder with <agent>_<mode>.json summaries")
     ap.add_argument("--tag", default="", help="added to the file name, e.g. _limited")

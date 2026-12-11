@@ -190,7 +190,7 @@ def train_pdqn(cfg, seed, total_steps, run_dir, evaluator, log, resume=None):
                     "actor_t": actor_t.state_dict(), "critic_t": critic_t.state_dict(),
                     "q_opt": q_opt.state_dict(), "a_opt": a_opt.state_dict(), "obs_dim": obs_dim,
                     "hidden": p["hidden_sizes"], "step": step, "best_score": best_score, "updates": n_updates,
-                    "seed": seed, "obs_relational": cfg["observation"].get("relational", False)}, path)
+                    "seed": seed, "obs_relational": cfg["observation"]["relational"]}, path)
 
     N = p["num_envs"]
     envs = SubprocVecEnv(cfg, N, p["num_workers"], seed_base=(seed + 1) * 10**10 + step)
@@ -310,7 +310,8 @@ def train_pdqn(cfg, seed, total_steps, run_dir, evaluator, log, resume=None):
                 best_score = score
                 save(run_dir / "best.pt")
             if next_buf_save is not None and step >= next_buf_save:
-                # the buffer is saved first since a newer model with a slightly older buffer is fine and the reverse would lose data
+                # the buffer is saved first, since a newer model with a slightly older buffer
+                # is fine and the reverse would lose data
                 buf.save(buf_file)
                 next_buf_save += save_buf_every
             save(run_dir / "latest.pt")

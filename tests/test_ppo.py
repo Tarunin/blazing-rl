@@ -89,7 +89,7 @@ def test_warm_started_network_acts_exactly_like_the_original():
         assert torch.allclose(x, y, atol=1e-6)
 
 
-def test_road_features_say_where_we_are_on_the_road():
+def test_road_features_give_the_position_on_the_road():
     import copy
     from config import CONFIG
     cfg = copy.deepcopy(CONFIG)

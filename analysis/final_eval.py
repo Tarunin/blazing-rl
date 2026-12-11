@@ -2,9 +2,9 @@
 Final results table: every trained seed's best.pt and every baseline, on the same
 large set of held-out stages, with 95% confidence intervals.
 
-    python final_eval.py                                   # default runs, 500 episodes per mode
-    python final_eval.py --runs runs/ppo_jitter runs/pdqn_jitter --episodes 200
-    python final_eval.py --modes jitter fixed --workers 4
+    python -m analysis.final_eval                                   # default runs, 500 episodes per mode
+    python -m analysis.final_eval --runs runs/ppo_jitter runs/pdqn_jitter --episodes 200
+    python -m analysis.final_eval --modes jitter fixed --workers 4
 
 best.pt was picked on eval seeds offset+0..49, so this uses a separate seed range
 (offset + 100_000 + i) to keep the selection from leaking into the final numbers.
@@ -12,7 +12,7 @@ Every agent plays the same stages.
 
 Per-job results go to runs/final_eval/<run>/seed<k>_<mode>.json and are reused on
 the next call (delete them or pass --force to redo), so a stopped run can continue.
-Then it writes summary.json / .md / .csv there and plots/final_bars.png.
+Then it writes summary.json / .md / .csv there and media/plots/final_bars.png.
 
 Learned runs: mean over seeds, CI across seeds (t-distribution).
 Baselines: one "seed" each, so the CI is across episodes instead.
@@ -36,7 +36,7 @@ SETTINGS = {
     "envs_per_job": 50,         # episodes played side by side inside one job
     "workers": 8,
     "out": "runs/final_eval",
-    "plot": "plots/final_bars.png",
+    "plot": "media/plots/final_bars.png",
 }
 
 # mode name -> (variation mode, shuffle lineup). Procedural is tested with shuffled lineups, the hardest setting.
@@ -291,7 +291,7 @@ def plot_bars(summary, modes, path, names=None, heading=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from plots import GRID, INK, INK_2, SURFACE, style
+    from analysis.plots import GRID, INK, INK_2, SURFACE, style
 
     # learned runs use RUN_STYLE, baselines are grays + hatch
     styles = {**RUN_STYLE, **BASE_STYLE}
@@ -301,7 +301,8 @@ def plot_bars(summary, modes, path, names=None, heading=None):
     modes = [m for m in modes if m != "fixed"]
     if not names or not modes:
         return None
-    panels = [("clear_rate", "Stage clear rate", 100, "%"), ("boss_entry_chakra_field", "Chakra on field when the boss appears", 1, "")]
+    panels = [("clear_rate", "Stage clear rate", 100, "%"),
+              ("boss_entry_chakra_field", "Chakra on field when the boss appears", 1, "")]
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.8), facecolor=SURFACE)
     width = 0.8 / len(names)
     for ax, (key, title, scale, unit) in zip(axes, panels):

@@ -28,15 +28,13 @@ CONFIG = {
             ["sakura", "sasuke"],
             ["kakashi", "itachi"],
         ],
-        "max_switches_per_turn": 1,
     },
 
     "chakra": {
         "max": 8,  # default, a unit can override it with "max_chakra" in units.json
-        "start": 3,
+        "start": 3,  # chakra carries over between waves and maps
         "gain_per_slot_turn": 1,  # both front and back of the acting slot gain this
         "cost": {"basic": 0, "ninjutsu": 4, "secret": 8},  # defaults, units.json "cost" overrides per jutsu
-        "carry_over": True,  # between waves and maps
     },
 
     "damage": {
@@ -45,7 +43,6 @@ CONFIG = {
         "element_advantage": 1.5,
         "element_disadvantage": 0.5,
         "element_neutral": 1.0,
-        "reductions_enabled": False,  # passive skills are not modeled, so all reductions are 0
     },
 
     # Heart > Skill > Body > Heart, and Bravery <-> Wisdom both ways.
@@ -63,17 +60,14 @@ CONFIG = {
 
     # Follow-up attacks: when a unit attacks a target, every other unit on the same
     # side that has the target within its own basic reach also hits it for
-    # mult * ATK * element_mult. Works the same for allies and enemies.
+    # mult * ATK * element_mult. Works the same for allies and enemies. Area attacks only
+    # trigger follow-ups on the main target, and follow-ups never chain or cost chakra.
     "follow_up": {
         "enabled": True,
         "mult": 0.7,
-        "range": "basic_reach",       # each follower uses its own basic attack reach
         "apply_element": True,
         "apply_link": False,
-        "primary_target_only": True,  # area attacks only trigger follow-ups on the main target
-        "chain": False,               # follow-ups never trigger more follow-ups
         "skip_if_target_dead": True,
-        "costs_chakra": False,
     },
 
     # link bonus like in the game: allies standing close together hit harder and the radius and amount are my own picks
@@ -111,11 +105,9 @@ CONFIG = {
     },
 
     "enemy_ai": {
-        "target": "nearest_ally",
-        "tie_break": "lowest_slot",
+        # enemies target the nearest ally, ties go to the lowest slot
         # area attacks must hit the closest ally, then slide along the line toward
         # the 2nd closest (or 3rd if the 2nd can't be caught too)
-        "hitbox": "line_to_next_closest",
         "line_samples": 21,
         # enemies walk toward their target until it sits at this fraction of the
         # reach of the attack they are about to use, so they end up in range
@@ -211,7 +203,6 @@ CONFIG = {
     # Reward: (damage dealt - damage taken) / team max HP, plus terminal terms.
     # Nothing here rewards stalling or chakra directly.
     "reward": {
-        "damage_scale": "team_max_hp",
         "cap_dealt_at_enemy_hp": True,  # overkill does not count
         "stage_clear_bonus": 5.0,
         "team_wipe_penalty": -5.0,
@@ -220,13 +211,11 @@ CONFIG = {
     },
 
     "experiment": {
-        "seeds": [0, 1, 2, 3, 4],
         "total_env_steps": 5_000_000,  # the LR anneals over this, 2M was too short to learn positioning
         "eval_every_steps": 20_000,
         "eval_episodes": 50,        # on held-out seeds of the training distribution
         "eval_seed_offset": 2_000_000_000,
         "log_dir": str(ROOT / "runs"),
-        "gif_dir": str(ROOT / "gifs"),
     },
 
     "ppo": {

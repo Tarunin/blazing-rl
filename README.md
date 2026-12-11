@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover.png" width="100%" alt="Naruto Blazing reinforcement learning game agent">
+  <img src="media/cover.png" width="100%" alt="Naruto Blazing reinforcement learning game agent">
 </p>
 
 # Learning to Stall in a Naruto Blazing Battle Simulator
@@ -9,9 +9,9 @@ This is my CS 5180 Reinforcement Learning project. I built a turn-based battle s
 Stalling is a trick that strong players use. When a map is down to one weak enemy, they keep it alive on purpose so the team charges chakra every turn, and they reach the boss with every character ready to use a secret technique. The reward in my simulator only counts damage, healing and winning, so nothing tells the agent to wait. I wanted to know if the agent learns to stall anyway and whether stalling is really the reason it wins.
 
 <p align="center">
-  <img src="gifs/ppo_stage1.gif" width="300" alt="Trained PPO agent stalling before the boss">
+  <img src="media/gifs/ppo_stage1.gif" width="300" alt="Trained PPO agent stalling before the boss">
   &nbsp;&nbsp;
-  <img src="gifs/greedy_secret.gif" width="300" alt="Greedy heuristic that never stalls">
+  <img src="media/gifs/greedy_secret.gif" width="300" alt="Greedy heuristic that never stalls">
 </p>
 <p align="center"><em>Left, the trained PPO agent keeps the last enemy alive and reaches the boss fully charged. Right, a greedy heuristic kills everything as soon as it can and runs out of chakra at the boss.</em></p>
 
@@ -33,12 +33,12 @@ Both learned agents stall. They reach the boss with 6.8 to 9.6 chakra while the 
 On stages the agents never saw, the training stages made the biggest difference. Training on a mix of hand-made and generated stages lifts PPO from 50.6% to 88.0%. On a 9-map Ninja Road with three bosses in a row the agent charges up again before every boss, and an agent trained from scratch on the road learns stalling by itself.
 
 <p align="center">
-  <img src="plots/stall_test.png" width="850" alt="Forced-kill test results">
+  <img src="media/plots/stall_test.png" width="850" alt="Forced-kill test results">
 </p>
 <p align="center"><em>Forced-kill test. Filled dots are the normal policy, rings force the kill on maps 1 and 2, and triangles also force it on the boss map before the boss appears.</em></p>
 
 <p align="center">
-  <img src="plots/final_bars.png" width="850" alt="Clear rate and chakra at the boss for every agent">
+  <img src="media/plots/final_bars.png" width="850" alt="Clear rate and chakra at the boss for every agent">
 </p>
 
 ## Ninja Road
@@ -53,14 +53,14 @@ A Ninja Road joins three random 3-map stages, so the agent has to beat a boss on
 | E4 warm start, no late starts | 92.5% | 62.2% |
 
 <p align="center">
-  <img src="gifs/road9_ppo_road3_ft.gif" width="300" alt="PPO playing a 9-map Ninja Road">
+  <img src="media/gifs/road9_ppo_road3_ft.gif" width="300" alt="PPO playing a 9-map Ninja Road">
   &nbsp;&nbsp;
-  <img src="gifs/random.gif" width="300" alt="Random agent">
+  <img src="media/gifs/random.gif" width="300" alt="Random agent">
 </p>
 <p align="center"><em>Left, the road-trained PPO agent on a full 9-map road. Right, the random baseline.</em></p>
 
 <p align="center">
-  <img src="plots/road_survival.png" width="850" alt="Share of roads that reach each map">
+  <img src="media/plots/road_survival.png" width="850" alt="Share of roads that reach each map">
 </p>
 
 ## How the simulator works
@@ -86,18 +86,14 @@ env/            battle engine, enemy AI, stage generator, Gym env and renderer
 agents/         hybrid PPO, MP-DQN, baselines and the vectorized env
 data/           unit and stage definitions
 tests/          rule, env and agent tests (pytest)
+config.py       every game rule and training setting in one place
 train.py        training entry point with resume
 evaluate.py     play any agent, print behavior metrics and save a GIF
-final_eval.py   main results table on held-out stages
-stall_test.py   forced-kill test
-road_eval.py    9-map Ninja Road evaluation (E1 to E4)
-plots.py        learning curves
-report_figs.py  figures for the report
-poster.py       showcase poster panels
+analysis/       final results table, forced-kill test, Ninja Road evaluation,
+                learning curves, report figures and poster panels
 runs/           configs, training metrics and evaluation summaries for every run
-gifs/ plots/    rendered episodes and figures
+media/          rendered episodes (gifs/), figures (plots/), poster panels (posters/)
 report/         reference list and figures for the report
-posters/        poster panels as PDF and PNG
 ```
 
 Model checkpoints are not in the repository because all of them together are about 340 MB. I kept `best.pt` for seed 0 of the four main settings (`ppo_jitter`, `pdqn_jitter`, `ppo_mixed_10M` and `ppo_road3_ft`) so the examples below work right away.
@@ -114,9 +110,9 @@ python -m pytest -q
 Watch a trained agent or a baseline play and save a GIF.
 
 ```
-python evaluate.py --agent ppo --checkpoint runs/ppo_jitter/seed0/best.pt --mode fixed --episodes 1 --gif gifs/ppo.gif
+python evaluate.py --agent ppo --checkpoint runs/ppo_jitter/seed0/best.pt --mode fixed --episodes 1 --gif media/gifs/ppo.gif
 python evaluate.py --agent greedy_secret --episodes 100 --mode jitter
-python evaluate.py --agent ppo --checkpoint runs/ppo_road3_ft/seed0/best.pt --loops 3 --episodes 1 --gif gifs/road.gif
+python evaluate.py --agent ppo --checkpoint runs/ppo_road3_ft/seed0/best.pt --loops 3 --episodes 1 --gif media/gifs/road.gif
 ```
 
 Train an agent. Each run writes its config, metrics and checkpoints to `runs/<algo>_<mode>/seed<k>/`, and `--resume` continues from the last checkpoint.
@@ -129,11 +125,11 @@ python train.py --algo pdqn --seed 0 --mode mixed --steps 10000000 --resume
 Rebuild the results. These scripts read `best.pt` from every seed, so they need the full set of trained runs. The summaries they write are already in `runs/final_eval`, `runs/stall_test` and `runs/road_eval`.
 
 ```
-python final_eval.py
-python stall_test.py
-python road_eval.py
-python plots.py --runs runs/ppo_jitter runs/pdqn_jitter --mode jitter
-python report_figs.py
+python -m analysis.final_eval
+python -m analysis.stall_test
+python -m analysis.road_eval
+python -m analysis.plots --runs runs/ppo_jitter runs/pdqn_jitter --mode jitter
+python -m analysis.report_figs
 ```
 
 This is a fan project for a course and is not affiliated with the makers of Naruto Blazing.

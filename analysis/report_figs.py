@@ -1,7 +1,7 @@
 """
 Figures for the IEEE report, sized for one 3.5 inch column and drawn from the result files.
 
-    python report_figs.py
+    python -m analysis.report_figs
 
 Writes report/figs/*.pdf (and a game frame as .png).
 """
@@ -16,13 +16,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
 
-from plots import GRID, INK, INK_2, curve, load_runs
+from analysis.plots import GRID, INK, INK_2, curve, load_runs
 
 SETTINGS = {
     "out": "report/figs",
     "width": 3.45,  # one IEEE column, inches
     "font": 7.5,
-    "frame": ("gifs/ppo_stage1.gif", 73),
+    "frame": ("media/gifs/ppo_stage1.gif", 73),
     "stall_summary": "runs/stall_test/summary.json",
     "road_summary": "runs/road_eval/summary.json",
     "smooth": 5,  # evals averaged in the learning curves (one eval = 20k steps)

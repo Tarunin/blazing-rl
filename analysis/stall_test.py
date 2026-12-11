@@ -16,12 +16,12 @@ If stalling is what charges chakra for the boss, the override should cut chakra 
 boss entry, and the boss map should get harder (lower clear rate given the boss was
 reached, more damage taken there). Paired per seed, so stage luck cancels out.
 
-    python stall_test.py                                  # ppo_jitter + pdqn_jitter, 300 jitter stages
-    python stall_test.py --runs runs/ppo_jitter runs/pdqn_jitter runs/ppo_mixed_10M --modes jitter procedural
-    python stall_test.py --episodes 100 --workers 4
+    python -m analysis.stall_test                                  # ppo_jitter + pdqn_jitter, 300 jitter stages
+    python -m analysis.stall_test --runs runs/ppo_jitter runs/pdqn_jitter runs/ppo_mixed_10M --modes jitter procedural
+    python -m analysis.stall_test --episodes 100 --workers 4
 
 Per-job JSONs in runs/stall_test/<run>/seed<k>_<mode>_<condition>.json are reused
-(--force redoes them). Writes summary.json / summary.md there and plots/stall_test.png.
+(--force redoes them). Writes summary.json / summary.md there and media/plots/stall_test.png.
 """
 
 import argparse
@@ -32,7 +32,7 @@ from pathlib import Path
 
 import numpy as np
 
-from final_eval import LABELS, MAIN_RUNS, RUN_STYLE, eval_seeds, load_agent, mean_ci, run_cfg
+from analysis.final_eval import LABELS, MAIN_RUNS, RUN_STYLE, eval_seeds, load_agent, mean_ci, run_cfg
 
 SETTINGS = {
     "runs": ["runs/ppo_jitter", "runs/pdqn_jitter"],
@@ -42,7 +42,7 @@ SETTINGS = {
     "workers": 8,
     "reach_margin": 0.9,   # stand at this fraction of the attack's reach, like the greedy baselines
     "out": "runs/stall_test",
-    "plot": "plots/stall_test.png",
+    "plot": "media/plots/stall_test.png",
 }
 CONDITIONS = ["normal", "nostall", "nostall_all"]
 # nostall      forced kill at stall spots on maps 1-2
@@ -153,7 +153,8 @@ def play(envs, agent, seeds, condition, reach_margin):
                     out[k] = {
                         "clear": bool(ep["clear"]), "outcome": ep["outcome"], "turns": ep["turns"],
                         "maps_reached": ep["maps_reached"], "boss_reached": ep["boss_entry_chakra_field"] is not None,
-                        "boss_chakra": ep["boss_entry_chakra_field"], "stall_turns": st["stall"], "stall_turns_boss_map": st["stall_bm"], "spots": st["spots"],
+                        "boss_chakra": ep["boss_entry_chakra_field"], "stall_turns": st["stall"],
+                        "stall_turns_boss_map": st["stall_bm"], "spots": st["spots"],
                         "overrides": st["overrides"],
                         "boss_dmg": (e.stats["damage_taken"] - st["boss_dmg0"]) if boss else None,
                         "boss_phases": (e.enemy_phases - st["boss_ph0"]) if boss else None,
@@ -257,7 +258,7 @@ def plot(summary, path, groups=None, heading=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from plots import INK, INK_2, INK_3, SURFACE, style
+    from analysis.plots import INK, INK_2, INK_3, SURFACE, style
 
     if groups is None:
         groups = [(n, m) for n in MAIN_RUNS if n in summary for m in summary[n]]
@@ -292,7 +293,8 @@ def plot(summary, path, groups=None, heading=None):
                     hi = min(c["hi"], 1.0) if scale == 100 else min(c["hi"], 12.0)  # 12 = largest max chakra
                     ax.plot([x, x], [scale * max(c["lo"], 0), scale * hi], color=INK, linewidth=1.2, zorder=2)
                 # filled = normal, hollow = no-stall, so the condition never depends on color
-                ax.scatter([x], [y], s=60, zorder=3, marker=cond_marker[cond], color=colors[name] if cond == "normal" else SURFACE,
+                face = colors[name] if cond == "normal" else SURFACE
+                ax.scatter([x], [y], s=60, zorder=3, marker=cond_marker[cond], color=face,
                            edgecolors=colors[name], linewidths=2)
                 ax.text(x, y, f"  {y:.0f}%" if scale == 100 else f"  {y:.1f}", fontsize=7, color=INK_2,
                         va="center", ha="left")
@@ -313,7 +315,9 @@ def plot(summary, path, groups=None, heading=None):
                Line2D([], [], marker="v", linestyle="", markersize=8, markerfacecolor=SURFACE,
                       markeredgecolor=INK_2, markeredgewidth=2, label="forced kill, also boss map before the boss")]
     fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=9)
-    fig.suptitle(heading or "Forcing the kill whenever the last enemy on maps 1-2 could be finished (mean over seeds, 95% CI, gray = one seed)",
+    default = ("Forcing the kill whenever the last enemy on maps 1-2 could be finished "
+               "(mean over seeds, 95% CI, gray = one seed)")
+    fig.suptitle(heading or default,
                  fontsize=11, color=INK, x=0.01, ha="left")
     if tall:
         fig.subplots_adjust(left=0.06, right=0.99, top=0.94, bottom=0.07, hspace=0.45)
