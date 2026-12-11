@@ -1,0 +1,186 @@
+{
+  "_note": "Placeholder stats loosely based on the wiki, not the real game values. Enemy 'cycle' is the repeating attack pattern, one entry per enemy turn.",
+  "allies": {
+    "naruto": {
+      "name": "Naruto Uzumaki",
+      "element": "skill",
+      "hp": 4200,
+      "atk": 1450,
+      "max_chakra": 10,
+      "basic": {"reach": "short", "aoe": "single"},
+      "ninjutsu": {"cost": 5, "name": "Rasengan", "mult": 6.0, "reach": "short", "aoe": "single"},
+      "secret": {"cost": 10, "name": "Rasenshuriken", "mult": 14.0, "reach": "mid", "aoe": "medium"},
+      "verified": false
+    },
+    "gaara": {
+      "name": "Gaara",
+      "element": "body",
+      "hp": 4600,
+      "atk": 1250,
+      "max_chakra": 8,
+      "basic": {"reach": "mid", "aoe": "single"},
+      "ninjutsu": {"cost": 4, "name": "Sand Coffin", "mult": 5.0, "reach": "mid", "aoe": "small"},
+      "secret": {"cost": 8, "name": "Sand Waterfall Imperial Funeral", "mult": 13.0, "reach": "long", "aoe": "large"},
+      "verified": false
+    },
+    "sakura": {
+      "name": "Sakura Haruno",
+      "element": "heart",
+      "hp": 4400,
+      "atk": 1400,
+      "max_chakra": 12,
+      "basic": {"reach": "short", "aoe": "single"},
+      "ninjutsu": {"cost": 6, "name": "Cherry Blossom Impact", "mult": 6.0, "reach": "short", "aoe": "small"},
+      "secret": {"cost": 12, "name": "Strength of a Hundred Seal", "mult": 15.0, "reach": "short", "aoe": "medium"},
+      "verified": false
+    },
+    "sasuke": {
+      "name": "Sasuke Uchiha",
+      "element": "bravery",
+      "hp": 3800,
+      "atk": 1550,
+      "max_chakra": 12,
+      "basic": {"reach": "short", "aoe": "single"},
+      "ninjutsu": {"cost": 6, "name": "Chidori", "mult": 6.5, "reach": "short", "aoe": "single"},
+      "secret": {"cost": 12, "name": "Kirin", "mult": 15.0, "reach": "long", "aoe": "medium"},
+      "verified": false
+    },
+    "kakashi": {
+      "name": "Kakashi Hatake",
+      "element": "wisdom",
+      "hp": 4000,
+      "atk": 1400,
+      "max_chakra": 10,
+      "basic": {"reach": "mid", "aoe": "single"},
+      "ninjutsu": {"cost": 5, "name": "Lightning Blade", "mult": 6.0, "reach": "short", "aoe": "single"},
+      "secret": {"cost": 10, "name": "Kamui", "mult": 14.0, "reach": "long", "aoe": "small"},
+      "verified": false
+    },
+    "itachi": {
+      "name": "Itachi Uchiha",
+      "element": "heart",
+      "hp": 3900,
+      "atk": 1500,
+      "max_chakra": 8,
+      "basic": {"reach": "mid", "aoe": "single"},
+      "ninjutsu": {"cost": 4, "name": "Great Fireball", "mult": 5.5, "reach": "mid", "aoe": "small"},
+      "secret": {"cost": 8, "name": "Amaterasu", "mult": 14.0, "reach": "long", "aoe": "medium"},
+      "verified": false
+    }
+  },
+  "enemies": {
+    "sound_ninja": {
+      "name": "Sound Ninja",
+      "element": "body",
+      "hp": 6000,
+      "atk": 560,
+      "basic": {"reach": "short", "aoe": "single"},
+      "ninjutsu": {"name": "Sound Wave", "mult": 2.0, "reach": "mid", "aoe": "small"},
+      "secret": null,
+      "cycle": ["basic", "basic", "basic", "ninjutsu"],
+      "verified": false
+    },
+    "rogue_ninja": {
+      "name": "Rogue Ninja",
+      "element": "skill",
+      "hp": 6000,
+      "atk": 560,
+      "basic": {"reach": "short", "aoe": "single"},
+      "ninjutsu": {"name": "Shuriken Barrage", "mult": 2.0, "reach": "long", "aoe": "small"},
+      "secret": null,
+      "cycle": ["basic", "basic", "basic", "ninjutsu"],
+      "verified": false
+    },
+    "white_zetsu": {
+      "name": "White Zetsu",
+      "element": "heart",
+      "hp": 7000,
+      "atk": 560,
+      "basic": {"reach": "short", "aoe": "single"},
+      "ninjutsu": {"name": "Wood Spikes", "mult": 2.0, "reach": "mid", "aoe": "medium"},
+      "secret": null,
+      "cycle": ["basic", "basic", "ninjutsu"],
+      "verified": false
+    },
+    "masked_ninja": {
+      "name": "Masked Ninja",
+      "element": "wisdom",
+      "hp": 30000,
+      "atk": 640,
+      "basic": {"reach": "mid", "aoe": "single"},
+      "ninjutsu": {"name": "Fire Dragon", "mult": 2.5, "reach": "mid", "aoe": "medium"},
+      "secret": null,
+      "cycle": ["basic", "basic", "ninjutsu"],
+      "verified": false
+    },
+    "pain_deva": {
+      "name": "Pain (Deva Path)",
+      "element": "skill",
+      "hp": 150000,
+      "atk": 2000,
+      "basic": {"reach": "mid", "aoe": "single"},
+      "ninjutsu": {"name": "Almighty Push", "mult": 2.5, "reach": "mid", "aoe": "medium"},
+      "secret": {"name": "Planetary Devastation", "mult": 4.0, "reach": "long", "aoe": "large"},
+      "cycle": ["basic", "ninjutsu", "basic", "basic", "ninjutsu", "secret"],
+      "boss": true,
+      "verified": false
+    },
+    "sand_ninja": {
+      "name": "Sand Ninja",
+      "element": "bravery",
+      "hp": 6000,
+      "atk": 560,
+      "basic": {"reach": "mid", "aoe": "single"},
+      "ninjutsu": {"name": "Sand Shuriken", "mult": 2.0, "reach": "long", "aoe": "small"},
+      "secret": null,
+      "cycle": ["basic", "basic", "ninjutsu"],
+      "verified": false
+    },
+    "mist_ninja": {
+      "name": "Mist Ninja",
+      "element": "wisdom",
+      "hp": 6500,
+      "atk": 600,
+      "basic": {"reach": "short", "aoe": "single"},
+      "ninjutsu": {"name": "Water Dragon", "mult": 2.0, "reach": "mid", "aoe": "medium"},
+      "secret": null,
+      "cycle": ["basic", "basic", "basic", "ninjutsu"],
+      "verified": false
+    },
+    "puppet_master": {
+      "name": "Puppet Master",
+      "element": "body",
+      "hp": 32000,
+      "atk": 620,
+      "basic": {"reach": "long", "aoe": "single"},
+      "ninjutsu": {"name": "Iron Sand", "mult": 2.5, "reach": "mid", "aoe": "medium"},
+      "secret": {"name": "Thousand Puppets", "mult": 3.0, "reach": "long", "aoe": "medium"},
+      "cycle": ["basic", "basic", "ninjutsu", "basic", "basic", "secret"],
+      "verified": false
+    },
+    "kisame": {
+      "name": "Kisame Hoshigaki",
+      "element": "body",
+      "hp": 130000,
+      "atk": 1900,
+      "basic": {"reach": "short", "aoe": "single"},
+      "ninjutsu": {"name": "Shark Bomb", "mult": 2.5, "reach": "mid", "aoe": "small"},
+      "secret": {"name": "Great Shark Water Dome", "mult": 4.0, "reach": "mid", "aoe": "large"},
+      "cycle": ["basic", "basic", "ninjutsu", "basic", "secret"],
+      "boss": true,
+      "verified": false
+    },
+    "deidara": {
+      "name": "Deidara",
+      "element": "bravery",
+      "hp": 135000,
+      "atk": 2100,
+      "basic": {"reach": "long", "aoe": "single"},
+      "ninjutsu": {"name": "C2 Dragon", "mult": 2.5, "reach": "long", "aoe": "medium"},
+      "secret": {"name": "C4 Karura", "mult": 4.0, "reach": "long", "aoe": "large"},
+      "cycle": ["basic", "ninjutsu", "basic", "ninjutsu", "basic", "secret"],
+      "boss": true,
+      "verified": false
+    }
+  }
+}

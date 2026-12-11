@@ -1,0 +1,168 @@
+{
+  "_note": "Each map is a list of waves. A wave spawns when the previous wave is fully cleared (plus delay_turns ally turns). cycle_offset shifts where an enemy starts in its attack cycle, so ninjutsu timing is staggered. Map 3 is always the boss map. stage_1 has a White Zetsu wave before the boss, stage_1_no_prewave goes straight to the boss.",
+
+  "stage_1": {
+    "name": "Pain's Invasion (sim)",
+    "maps": [
+      {
+        "name": "Map 1: Forest Ambush",
+        "waves": [
+          {
+            "trigger": "map_start",
+            "delay_turns": 0,
+            "enemies": [
+              {"unit": "sound_ninja", "pos": [3.0, 9.5], "cycle_offset": 0},
+              {"unit": "rogue_ninja", "pos": [6.0, 10.0], "cycle_offset": 1},
+              {"unit": "sound_ninja", "pos": [9.0, 9.5], "cycle_offset": 2}
+            ]
+          },
+          {
+            "trigger": "previous_wave_cleared",
+            "delay_turns": 0,
+            "enemies": [
+              {"unit": "rogue_ninja", "pos": [2.5, 9.5], "cycle_offset": 0},
+              {"unit": "sound_ninja", "pos": [5.0, 10.0], "cycle_offset": 1},
+              {"unit": "rogue_ninja", "pos": [7.0, 10.0], "cycle_offset": 2},
+              {"unit": "sound_ninja", "pos": [9.5, 9.5], "cycle_offset": 3}
+            ]
+          },
+          {
+            "trigger": "previous_wave_cleared",
+            "delay_turns": 0,
+            "enemies": [
+              {"unit": "sound_ninja", "pos": [2.0, 9.5], "cycle_offset": 0},
+              {"unit": "rogue_ninja", "pos": [4.0, 10.0], "cycle_offset": 1},
+              {"unit": "sound_ninja", "pos": [6.0, 10.5], "cycle_offset": 2},
+              {"unit": "rogue_ninja", "pos": [8.0, 10.0], "cycle_offset": 3},
+              {"unit": "sound_ninja", "pos": [10.0, 9.5], "cycle_offset": 0}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Map 2: Village Outskirts",
+        "waves": [
+          {
+            "trigger": "map_start",
+            "delay_turns": 0,
+            "enemies": [
+              {"unit": "white_zetsu", "pos": [3.0, 9.5], "cycle_offset": 0},
+              {"unit": "white_zetsu", "pos": [6.0, 10.0], "cycle_offset": 1},
+              {"unit": "white_zetsu", "pos": [9.0, 9.5], "cycle_offset": 2}
+            ]
+          },
+          {
+            "trigger": "previous_wave_cleared",
+            "delay_turns": 0,
+            "enemies": [
+              {"unit": "white_zetsu", "pos": [3.5, 9.5], "cycle_offset": 0},
+              {"unit": "masked_ninja", "pos": [6.0, 10.5], "cycle_offset": 1},
+              {"unit": "white_zetsu", "pos": [8.5, 9.5], "cycle_offset": 2}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Map 3: Crater (Boss)",
+        "boss_map": true,
+        "waves": [
+          {
+            "trigger": "map_start",
+            "delay_turns": 0,
+            "enemies": [
+              {"unit": "white_zetsu", "pos": [3.0, 9.5], "cycle_offset": 0},
+              {"unit": "white_zetsu", "pos": [6.0, 10.0], "cycle_offset": 1},
+              {"unit": "white_zetsu", "pos": [9.0, 9.5], "cycle_offset": 2}
+            ]
+          },
+          {
+            "trigger": "previous_wave_cleared",
+            "delay_turns": 0,
+            "enemies": [
+              {"unit": "pain_deva", "pos": [6.0, 10.0], "cycle_offset": 0},
+              {"unit": "sound_ninja", "pos": [3.0, 9.0], "cycle_offset": 1}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  "stage_1_no_prewave": {
+    "name": "Pain's Invasion (sim), straight to boss",
+    "maps": [
+      {
+        "name": "Map 1: Forest Ambush",
+        "waves": [
+          {
+            "trigger": "map_start",
+            "delay_turns": 0,
+            "enemies": [
+              {"unit": "sound_ninja", "pos": [3.0, 9.5], "cycle_offset": 0},
+              {"unit": "rogue_ninja", "pos": [6.0, 10.0], "cycle_offset": 1},
+              {"unit": "sound_ninja", "pos": [9.0, 9.5], "cycle_offset": 2}
+            ]
+          },
+          {
+            "trigger": "previous_wave_cleared",
+            "delay_turns": 0,
+            "enemies": [
+              {"unit": "rogue_ninja", "pos": [2.5, 9.5], "cycle_offset": 0},
+              {"unit": "sound_ninja", "pos": [5.0, 10.0], "cycle_offset": 1},
+              {"unit": "rogue_ninja", "pos": [7.0, 10.0], "cycle_offset": 2},
+              {"unit": "sound_ninja", "pos": [9.5, 9.5], "cycle_offset": 3}
+            ]
+          },
+          {
+            "trigger": "previous_wave_cleared",
+            "delay_turns": 0,
+            "enemies": [
+              {"unit": "sound_ninja", "pos": [2.0, 9.5], "cycle_offset": 0},
+              {"unit": "rogue_ninja", "pos": [4.0, 10.0], "cycle_offset": 1},
+              {"unit": "sound_ninja", "pos": [6.0, 10.5], "cycle_offset": 2},
+              {"unit": "rogue_ninja", "pos": [8.0, 10.0], "cycle_offset": 3},
+              {"unit": "sound_ninja", "pos": [10.0, 9.5], "cycle_offset": 0}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Map 2: Village Outskirts",
+        "waves": [
+          {
+            "trigger": "map_start",
+            "delay_turns": 0,
+            "enemies": [
+              {"unit": "white_zetsu", "pos": [3.0, 9.5], "cycle_offset": 0},
+              {"unit": "white_zetsu", "pos": [6.0, 10.0], "cycle_offset": 1},
+              {"unit": "white_zetsu", "pos": [9.0, 9.5], "cycle_offset": 2}
+            ]
+          },
+          {
+            "trigger": "previous_wave_cleared",
+            "delay_turns": 0,
+            "enemies": [
+              {"unit": "white_zetsu", "pos": [3.5, 9.5], "cycle_offset": 0},
+              {"unit": "masked_ninja", "pos": [6.0, 10.5], "cycle_offset": 1},
+              {"unit": "white_zetsu", "pos": [8.5, 9.5], "cycle_offset": 2}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Map 3: Crater (Boss)",
+        "boss_map": true,
+        "waves": [
+          {
+            "trigger": "map_start",
+            "delay_turns": 0,
+            "enemies": [
+              {"unit": "pain_deva", "pos": [6.0, 10.0], "cycle_offset": 0},
+              {"unit": "sound_ninja", "pos": [3.0, 9.0], "cycle_offset": 1}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
