@@ -1,0 +1,19 @@
+__pycache__/
+.pytest_cache/
+
+# model checkpoints and replay buffers (about 340 MB) and console logs
+*.pt
+*.log
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.out
+*.synctex.gz
+
+# keep one checkpoint per main setting so the examples in the README run
+!runs/ppo_jitter/seed0/best.pt
+!runs/pdqn_jitter/seed0/best.pt
+!runs/ppo_mixed_10M/seed0/best.pt
+!runs/ppo_road3_ft/seed0/best.pt
