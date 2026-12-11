@@ -45,7 +45,7 @@ CONFIG = {
         "element_advantage": 1.5,
         "element_disadvantage": 0.5,
         "element_neutral": 1.0,
-        "reductions_enabled": False,  # passives ignored in v1, so all reductions are 0
+        "reductions_enabled": False,  # passive skills are not modeled, so all reductions are 0
     },
 
     # Heart > Skill > Body > Heart, and Bravery <-> Wisdom both ways.
@@ -122,7 +122,7 @@ CONFIG = {
         "stop_frac": 0.8,
     },
 
-    # No rounds anywhere: the game is one continuous sequence of turns.
+    # There are no rounds and the game is one continuous sequence of turns.
     # Clearing a map never resets the turn order.
     "episode": {
         "max_ally_turns": 300,  # safety cap only, not part of the observation
@@ -133,7 +133,7 @@ CONFIG = {
 
     # Long runs ("road"): several 3-map loops back to back, a boss at the end of every loop.
     # HP still refills on every map change and chakra carries over the whole road.
-    # loops=1 is the normal 3-map stage, so everything trained so far is unchanged.
+    # loops=1 is the normal 3-map stage, so loops=1 plays the normal stage.
     "road": {
         "loops": 1,
         "boss_bonus_turns": 6,    # after a boss (not a mid-boss) dies, the next 6 ally turns (2 per slot)...
@@ -150,7 +150,7 @@ CONFIG = {
     },
 
     # Which enemy attacks show a countdown in the observation.
-    # The original game has no telegraphs, we only telegraph secret techniques.
+    # The original game has no telegraphs, and here only secret techniques are telegraphed.
     "telegraph": {
         "secret": True,
         "ninjutsu": False,

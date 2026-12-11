@@ -1,5 +1,5 @@
 """
-Causal test of stalling: does keeping the last enemy alive actually help win?
+Causal test of stalling, which checks whether keeping the last enemy alive actually helps win.
 
 Each trained seed plays the same held-out stages twice:
   normal    the trained policy, untouched
@@ -45,7 +45,7 @@ SETTINGS = {
     "plot": "plots/stall_test.png",
 }
 CONDITIONS = ["normal", "nostall", "nostall_all"]
-# nostall      forced kill at stall spots on maps 1-2 (the original test)
+# nostall      forced kill at stall spots on maps 1-2
 # nostall_all  also on the boss map's opening grunt wave, before the boss shows up
 # ablation plot: jitter-trained variants on jitter, the mixed pair on procedural where stalling matters most
 ABLATION_GROUPS = [("ppo_jitter", "jitter"), ("ppo_jitter_noheal", "jitter"), ("ppo_jitter_ckreset", "jitter"),
@@ -67,7 +67,7 @@ METRICS = [
 ]
 
 
-# ----------------------------------------------------------------- the override
+# the override
 
 def on_boss_map(e):
     loop_len = e.stage.get("loop_len", len(e.stage["maps"]))
@@ -164,7 +164,7 @@ def play(envs, agent, seeds, condition, reach_margin):
     return out
 
 
-# ----------------------------------------------------------------- jobs
+# jobs
 
 def run_job(job):
     import torch

@@ -3,7 +3,7 @@ Matplotlib renderer: one frame per env step, stitched into a GIF.
 
 Element colors come from a colorblind-friendly palette, but five hues can't all
 be told apart under every kind of color blindness, so color is never the only
-cue: every marker carries its element letter and every unit is labelled.
+cue and every marker carries its element letter and every unit is labelled.
 Allies are circles, enemies are squares, the boss is a bigger square.
 """
 
@@ -118,7 +118,7 @@ def draw_frame(engine, info=None, dpi=90):
         ax.text(x, ly - 0.36, f"back: {back.name.split()[0]} {back.chakra}/{back.max_chakra}",
                 ha="center", va="top", fontsize=5.5, color=INK_3, zorder=4)
 
-    # header: where we are and team HP
+    # header: map, wave and team HP
     m = engine.current_map()
     n_waves = len(m["waves"])
     road = f"road map {engine.map_idx + 1}/{len(engine.stage['maps'])}   " if engine.stage.get("loops", 1) > 1 else ""

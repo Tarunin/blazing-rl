@@ -203,7 +203,7 @@ def train_pdqn(cfg, seed, total_steps, run_dir, evaluator, log, resume=None):
             buf.load(buf_file)
             print(f"replay buffer restored with {buf.n:,} transitions")
         if buf.n < p["learning_starts"]:
-            # no usable snapshot: refill before updating, or the critic overfits a tiny buffer
+            # without a usable snapshot refill before updating, or the critic overfits a tiny buffer
             learn_from = step + p["learning_starts"] - buf.n
             print(f"replay buffer nearly empty, collecting until step {learn_from:,} before updating")
     save_buf_every = p.get("buffer_save_every", 0)
@@ -255,7 +255,7 @@ def train_pdqn(cfg, seed, total_steps, run_dir, evaluator, log, resume=None):
         stats["q_mean"].append(q.mean().item())
 
     while step < total_steps:
-        # ---- act: epsilon-greedy over valid discrete actions, noisy moves
+        # act: epsilon-greedy over valid discrete actions, noisy moves
         flat_masks = masks.reshape(N, K)
         with torch.no_grad():
             o_t = torch.as_tensor(obs)
@@ -274,7 +274,7 @@ def train_pdqn(cfg, seed, total_steps, run_dir, evaluator, log, resume=None):
         actions = [{"switch": split(int(k))[0], "attack": split(int(k))[1], "move": x[i, k]} for i, k in enumerate(ks)]
         next_obs, rew, term, trunc, next_masks, final, eps_done = envs.step(actions)
 
-        # ---- store n-step transitions
+        # store n-step transitions
         for i in range(N):
             windows[i].append((obs[i], ks[i], x[i], float(rew[i])))
             if term[i] or trunc[i]:
@@ -288,13 +288,13 @@ def train_pdqn(cfg, seed, total_steps, run_dir, evaluator, log, resume=None):
         obs, masks = next_obs, next_masks
         step += N
 
-        # ---- learn
+        # learn
         if step >= learn_from and buf.n >= p["batch_size"]:
             for _ in range(p["updates_per_vec_step"]):
                 update()
                 n_updates += 1
 
-        # ---- evaluate, log, checkpoint
+        # evaluate, log, checkpoint
         if step >= next_eval or step >= total_steps:
             next_eval += ex["eval_every_steps"]
             ev = evaluator(PDQNAgent(actor, critic))
@@ -310,7 +310,7 @@ def train_pdqn(cfg, seed, total_steps, run_dir, evaluator, log, resume=None):
                 best_score = score
                 save(run_dir / "best.pt")
             if next_buf_save is not None and step >= next_buf_save:
-                # buffer first: a newer model with a slightly older buffer is fine, the reverse would lose data
+                # the buffer is saved first since a newer model with a slightly older buffer is fine and the reverse would lose data
                 buf.save(buf_file)
                 next_buf_save += save_buf_every
             save(run_dir / "latest.pt")

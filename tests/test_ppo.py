@@ -66,7 +66,7 @@ def test_batched_evaluation_matches_one_by_one():
         assert a["return"] == b["return"] and a["turns"] == b["turns"]
 
 
-# ------------------------------------------------------------------ warm start for roads
+# warm start for roads
 
 def test_warm_started_network_acts_exactly_like_the_original():
     import copy

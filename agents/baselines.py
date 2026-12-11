@@ -26,7 +26,7 @@ class RandomAgent:
 
 class GreedyAgent:
     """
-    Shared logic for the two greedy baselines. They never stall: each turn they
+    Shared logic for the two greedy baselines. They never stall, and each turn they
     walk at the nearest enemy and fire their best affordable attack from `kinds`.
     Subclasses only change `kinds`, so any gap between them comes from how they
     spend chakra, not from movement or switching.
@@ -79,7 +79,7 @@ class GreedyAgent:
             kind = "basic"  # nothing on the field, the attack just whiffs
         unit = e.back(s) if switch else e.front(s)
 
-        # stand just inside reach of the nearest enemy, on the side we came from
+        # stand just inside reach of the nearest enemy, on the side the unit came from
         goal = pos
         if live:
             tgt = live[nearest(pos, [en.pos for en in live])]

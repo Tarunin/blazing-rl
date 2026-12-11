@@ -151,7 +151,7 @@ def episode_setup(base_stage, rng, cfg, units):
         stage = stages[0] if loops == 1 else road_stage(stages)
         lineup = cfg["team"]["slots"] if home else shuffle_lineup(cfg["team"]["slots"], rng)
         return stage, [list(p) for p in lineup]
-    # same RNG draw order as before roads existed, so 3-map seeds give the same stages
+    # 3-map stages use one draw per stage, so the same seed gives the same stage
     stages = [_one_loop(v["mode"], base_stage, rng, cfg, units) for _ in range(loops)]
     stage = stages[0] if loops == 1 else road_stage(stages)
     lineup = cfg["team"]["slots"]

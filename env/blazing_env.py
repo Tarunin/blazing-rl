@@ -8,7 +8,7 @@ One env step = one ally slot's turn. The action is a dict:
 
 Valid attacks depend on whether the slot switches (the back unit has its own
 chakra), so the mask in info["action_mask"]["attack"] has shape (2, 4):
-row 0 = attacks if we stay, row 1 = attacks if we switch.
+row 0 = attacks if the slot stays, row 1 = attacks if it switches.
 """
 
 import copy
@@ -74,7 +74,7 @@ class BlazingEnv(gym.Env):
         })
         self.last_info = None
 
-    # ------------------------------------------------------------ gym API
+    # gym API
 
     def reset(self, seed=None, options=None):
         """options can force {"stage": stage_dict, "lineup": [[front, back], ...]} for this episode."""
@@ -130,7 +130,7 @@ class BlazingEnv(gym.Env):
         from env.render import draw_frame
         return draw_frame(self.engine, self.last_info)
 
-    # ------------------------------------------------------------ helpers
+    # helpers
 
     def _check_fits(self, stage):
         # a road repeats 3-map loops, and the map one-hot shows the position inside the loop
@@ -260,7 +260,7 @@ class BlazingEnv(gym.Env):
         return np.clip(np.asarray(x, dtype=np.float32), 0.0, 1.0)
 
     def _road(self):
-        """Where we are on a road: loops left after this one, final-loop flag, post-boss bonus turns left."""
+        """Position on the road as loops left after this one, final-loop flag, post-boss bonus turns left."""
         e, r = self.engine, self.cfg["road"]
         st = e.stage
         loop = st.get("first_loop", 0) + e.map_idx // st.get("loop_len", self.n_maps)

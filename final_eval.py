@@ -8,7 +8,7 @@ large set of held-out stages, with 95% confidence intervals.
 
 best.pt was picked on eval seeds offset+0..49, so this uses a separate seed range
 (offset + 100_000 + i) to keep the selection from leaking into the final numbers.
-Every agent plays exactly the same stages.
+Every agent plays the same stages.
 
 Per-job results go to runs/final_eval/<run>/seed<k>_<mode>.json and are reused on
 the next call (delete them or pass --force to redo), so a stopped run can continue.
@@ -72,7 +72,7 @@ ABLATION_RUNS = ["ppo_jitter", "ppo_jitter_noheal", "ppo_jitter_ckreset", "ppo_j
                  "ppo_mixed_10M", "ppo_mixed_10M_ckreset"]
 
 
-# ----------------------------------------------------------------- shared helpers (also used by stall_test.py)
+# shared helpers (also used by stall_test.py)
 
 def eval_seeds(n):
     from config import CONFIG
@@ -83,7 +83,7 @@ def eval_seeds(n):
 def run_cfg(run_dir, mode):
     """
     The project CONFIG with the run's movement and observation settings, so data paths
-    are always local (a run trained on another machine has that machine's paths in its config.json).
+    stay local even if the run's config.json holds absolute ones.
     The reward is the standard one, so returns are comparable across runs.
     """
     from config import CONFIG
@@ -139,7 +139,7 @@ def mean_ci(vals):
     return {"mean": m, "lo": m - half, "hi": m + half, "n": len(vals)}
 
 
-# ----------------------------------------------------------------- jobs
+# jobs
 
 def episode_row(ep):
     """Keep only what the tables need, so per-job JSONs stay small."""
@@ -196,7 +196,7 @@ def make_jobs(runs, baselines, modes, episodes, out_dir, force):
     return jobs, todo
 
 
-# ----------------------------------------------------------------- aggregation
+# aggregation
 
 def per_episode(eps, key):
     if key == "clear_rate":
@@ -285,7 +285,7 @@ def write_tables(summary, modes, out_dir):
                     w.writerow([name, mode, row["kind"], len(row["seeds"]), key, c["mean"], c["lo"], c["hi"], c["n"]])
 
 
-# ----------------------------------------------------------------- plot
+# plot
 
 def plot_bars(summary, modes, path, names=None, heading=None):
     import matplotlib

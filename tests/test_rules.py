@@ -74,7 +74,7 @@ def events_of(info, kind):
     return [e for e in info["events"] if e["type"] == kind]
 
 
-# ------------------------------------------------------------------ type chart
+# type chart
 
 def test_type_chart():
     eng = make(stage_of([[("sound_ninja", FAR, 0)]]))
@@ -98,7 +98,7 @@ def test_damage_rounding_and_floor():
     assert eng._damage(1001, 1.0, 0.5, 1.0) == 501  # 500.5 rounds half up
 
 
-# ---------------------------------------------------------------------- chakra
+# chakra
 
 def test_chakra_start_and_gain_on_slot_turn():
     eng = make(stage_of([[("sound_ninja", FAR, 0)]]))
@@ -174,7 +174,7 @@ def test_invalid_attack_raises():
         eng.step(False, (0, 0), "secret")
 
 
-# ---------------------------------------------------------------------- switch
+# switch
 
 def test_switch_swaps_partner_and_keeps_position():
     eng = make(stage_of([[("sound_ninja", FAR, 0)]]))
@@ -193,7 +193,7 @@ def test_switch_only_within_own_slot():
     assert [p[0].uid for p in eng.slots] == ["gaara", "sakura", "kakashi"]
 
 
-# -------------------------------------------------------------------- movement
+# movement
 
 def test_move_is_continuous_and_clipped_to_radius():
     eng = make(stage_of([[("sound_ninja", FAR, 0)]]))
@@ -214,7 +214,7 @@ def test_move_clamped_to_field():
     assert np.allclose(eng.slots[0][0].pos, [0.0, 0.0])
 
 
-# ------------------------------------------------------------ HP and healing
+# HP and healing
 
 def test_shared_hp_pool_is_sum_of_all_six():
     eng = make(stage_of([[("sound_ninja", FAR, 0)]]))
@@ -250,7 +250,7 @@ def test_turn_order_without_rounds():
     assert (eng.turn, eng.acting_slot, eng.enemy_phases) == (3, 0, 1)
 
 
-# --------------------------------------------------------------------- damage
+# damage
 
 def test_basic_attack_uses_element_mult():
     eng = quiet(stage_of([[("sound_ninja", (3.0, 3.0), 0)]]))
@@ -307,7 +307,7 @@ def test_link_bonus_per_nearby_ally():
     assert info["dealt"] == round(1450 * 1.2)  # neutral, two linked allies
 
 
-# ----------------------------------------------------------------- follow-ups
+# follow-ups
 
 def test_ally_follow_up_from_ally_in_basic_reach():
     eng = make(stage_of([[("sound_ninja", (3.0, 3.0), 0)]]), link__enabled=False)
@@ -375,7 +375,7 @@ def test_enemy_follow_up_on_same_target():
     assert info["taken"] == 2 * atk + 2 * round(0.7 * atk)
 
 
-# ------------------------------------------------------------------- enemy AI
+# enemy AI
 
 def test_nearest_tie_goes_to_lowest_index():
     assert nearest((0, 0), [(1, 0), (0, 1), (-1, 0)]) == 0
@@ -454,7 +454,7 @@ def test_enemy_misses_when_out_of_reach():
     assert info["taken"] == 0 and events_of(info, "miss")
 
 
-# -------------------------------------------------------- waves, maps, episode
+# waves, maps, episode
 
 def test_next_wave_spawns_when_cleared():
     eng = quiet(stage_of([[("sound_ninja", (3.0, 3.0), 0)], [("rogue_ninja", (6.0, 10.0), 0)]]))
@@ -565,7 +565,7 @@ def test_turn_limit_truncates():
     assert info["truncated"] and not info["terminated"] and info["outcome"] == "timeout"
 
 
-# --------------------------------------------------------------- whole stage
+# whole stage
 
 def greedy_action(eng):
     """Walk at the nearest enemy and use the strongest attack chakra allows."""
@@ -605,7 +605,7 @@ def test_engine_is_deterministic():
     assert a == b
 
 
-# ------------------------------------------------------------ free movement
+# free movement
 
 def free(stage, **overrides):
     overrides.setdefault("field", dict(RULES_CFG["field"], movement="free"))
@@ -660,7 +660,7 @@ def test_free_movement_lets_the_nearest_ally_tank_alone():
     assert hits and all(e["dst_slot"] == 0 for e in hits)
 
 
-# ------------------------------------------------------------------ road (post-boss chakra bonus)
+# road (post-boss chakra bonus)
 
 def _kill_first_enemy_with_everyone_at_zero(eng):
     for pair in eng.slots:

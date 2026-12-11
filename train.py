@@ -74,7 +74,7 @@ def make_evaluator(cfg):
     return evaluate
 
 
-ALREADY_RUNNING = 3  # exit code the queue script reads as "another process owns this run"
+ALREADY_RUNNING = 3  # exit code meaning another process already owns this run
 
 
 def lock_run(run_dir):

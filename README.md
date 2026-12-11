@@ -28,11 +28,9 @@ Stalling is a trick that strong players use. When a map is down to one weak enem
 
 All numbers are on held-out stages (500 per mode) and averaged over 5 seeds. Chakra is the average of the three characters on the field when the boss appears.
 
-- **Both learned agents stall.** They reach the boss with 6.8 to 9.6 chakra while the heuristics that never stall arrive with 1.3 to 2.7.
-- **Stalling causes the wins.** In the forced-kill test the agent is made to kill the last enemy whenever an affordable attack could finish it. PPO drops from 99.7% to 15.9% and its chakra at the boss falls from 9.6 to 3.8.
-- **The controls do not explain it away.** Removing the healing reward, resetting chakra between maps and adding positioning features to the observation all leave the stalling in place.
-- **Varied training matters more than the algorithm on new stages.** Training on a mix of hand-made and generated stages lifts PPO from 50.6% to 88.0% on stages it never saw.
-- **It carries over to a 9-map Ninja Road.** With three bosses in a row the agent charges up again before every boss, and an agent trained from scratch on the road learns stalling by itself.
+Both learned agents stall. They reach the boss with 6.8 to 9.6 chakra while the heuristics that never stall arrive with 1.3 to 2.7. To check that stalling is the reason they win, I ran a forced-kill test where the agent has to kill the last enemy whenever an affordable attack could finish it. PPO then drops from 99.7% to 15.9% and its chakra at the boss falls from 9.6 to 3.8. Removing the healing reward, resetting chakra between maps or adding positioning features to the observation all leave the stalling in place.
+
+On stages the agents never saw, the training stages made the biggest difference. Training on a mix of hand-made and generated stages lifts PPO from 50.6% to 88.0%. On a 9-map Ninja Road with three bosses in a row the agent charges up again before every boss, and an agent trained from scratch on the road learns stalling by itself.
 
 <p align="center">
   <img src="plots/stall_test.png" width="850" alt="Forced-kill test results">

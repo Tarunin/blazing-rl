@@ -313,7 +313,7 @@ def test_mixed_mode_alternates_home_stage_and_procedural():
     assert 10 < home < 30 and home + proc == 40
 
 
-# ------------------------------------------------------------------ roads
+# roads
 
 def road_cfg(mode, loops=3, **road):
     cfg = copy.deepcopy(CONFIG)

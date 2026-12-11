@@ -6,10 +6,10 @@ The action is sampled autoregressively, so later parts can depend on earlier one
     attack ~ Categorical(trunk, switch), masked with the row of the mask for that switch
     move   ~ Normal(tanh(head(trunk, switch, attack)), std)
 The joint log prob is the sum of the three, so the usual PPO clipped objective
-works unchanged. Conditioning the move on the attack matters here: where to stand
+works unchanged. The move is conditioned on the attack because where to stand
 depends on whether the unit is about to fire a long-range secret or a short basic.
 
-The env clips the move to [-1, 1]. We keep the raw Gaussian sample for the log prob.
+The env clips the move to [-1, 1]. The raw Gaussian sample is kept for the log prob.
 """
 
 import os
@@ -107,7 +107,7 @@ def widen_state_dict(old, new):
     """
     Warm start for a network whose observation got extra features appended at the end.
     Every tensor is copied; an input layer that grew keeps its old columns and gets zero
-    weights on the new ones, so the widened network acts exactly like the old one at first.
+    weights on the new ones, so the widened network acts like the old one at first.
     """
     out = {}
     for k, v in new.items():
@@ -215,7 +215,7 @@ def train_ppo(cfg, seed, total_steps, run_dir, evaluator, log, resume=None, init
             for g in opt.param_groups:
                 g["lr"] = p["lr"] * max(0.0, 1.0 - step / total_steps)
 
-        # ---- collect a rollout from all envs
+        # collect a rollout from all envs
         for t in range(T):
             o = torch.as_tensor(obs)
             m = torch.as_tensor(masks)
@@ -227,7 +227,7 @@ def train_ppo(cfg, seed, total_steps, run_dir, evaluator, log, resume=None, init
             obs, rew, term, trunc, masks, final, eps = envs.step(
                 [to_env_action(sw[i], at[i], mv_np[i]) for i in range(N)])
             for i in np.flatnonzero(trunc & ~term):
-                # timeout is not a real ending, bootstrap from the value of where we stopped
+                # timeout is not a real ending, bootstrap from the value where the rollout stopped
                 with torch.no_grad():
                     rew[i] += p["gamma"] * float(net.value(torch.as_tensor(final[i])[None]))
             buf["reward"][t] = torch.as_tensor(rew)
@@ -238,7 +238,7 @@ def train_ppo(cfg, seed, total_steps, run_dir, evaluator, log, resume=None, init
                     ep_count += 1
             step += N
 
-        # ---- GAE
+        # GAE
         with torch.no_grad():
             last_v = net.value(torch.as_tensor(obs))
         adv = torch.zeros(T, N)
@@ -251,7 +251,7 @@ def train_ppo(cfg, seed, total_steps, run_dir, evaluator, log, resume=None, init
             adv[t] = gae
         ret = adv + buf["value"]
 
-        # ---- PPO update
+        # PPO update
         flat = {k: v.reshape((T * N,) + v.shape[2:]) for k, v in buf.items()}
         flat_adv, flat_ret = adv.reshape(-1), ret.reshape(-1)
         stats = {"pg_loss": [], "v_loss": [], "entropy": [], "approx_kl": [], "clipfrac": []}
@@ -287,7 +287,7 @@ def train_ppo(cfg, seed, total_steps, run_dir, evaluator, log, resume=None, init
                 break
         n_updates += 1
 
-        # ---- evaluate, log, checkpoint
+        # evaluate, log, checkpoint
         if step >= next_eval or step >= total_steps:
             next_eval += cfg["experiment"]["eval_every_steps"]
             ev = evaluator(PPOAgent(net))

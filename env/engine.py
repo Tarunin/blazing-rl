@@ -1,7 +1,7 @@
 """
 Battle engine for the Blazing simulator.
 
-The game is one continuous sequence of turns, there are no rounds:
+The game is one continuous sequence of turns with no rounds, in the order
 slot 1, slot 2, slot 3, enemy phase, slot 1, ... Clearing a wave or a map
 never resets that order, the next slot in line just acts on the new field.
 
@@ -62,7 +62,7 @@ class BattleEngine:
         self._validate()
         self.reset()
 
-    # ------------------------------------------------------------------ setup
+    # setup
 
     def _validate(self):
         c = self.cfg
@@ -141,7 +141,7 @@ class BattleEngine:
         self._begin_slot_turn()
         return self
 
-    # ------------------------------------------------------------- accessors
+    # accessors
 
     def front(self, slot):
         return self.slots[slot][0]
@@ -211,7 +211,7 @@ class BattleEngine:
         return {k: enemy_ai.countdown(enemy, k)
                 for k, shown in self.cfg["telegraph"].items() if shown}
 
-    # ------------------------------------------------------------- main step
+    # main step
 
     def step(self, switch, move, attack):
         """
@@ -242,7 +242,7 @@ class BattleEngine:
         self.turn += 1
         if any(not e.alive for e in bosses):
             self.stats["boss_kill_turns"].append(self.turn)
-            # only when another map follows, so a normal 3-map stage plays exactly as before
+            # only when another map follows, so a normal 3-map stage has no bonus
             if self.map_idx + 1 < len(self.stage["maps"]):
                 self.bonus_turns = c.get("road", {}).get("boss_bonus_turns", 0)
 
@@ -267,7 +267,7 @@ class BattleEngine:
         info["truncated"] = self.outcome == "timeout"
         return info
 
-    # ---------------------------------------------------------- turn plumbing
+    # turn plumbing
 
     def _begin_slot_turn(self):
         if self.pending_wave is not None and self.turn >= self.pending_wave[1]:
@@ -309,7 +309,7 @@ class BattleEngine:
         self.slots[slot] = [back, front]
         self.stats["switches"] += 1
 
-    # ------------------------------------------------------- maps and waves
+    # maps and waves
 
     def _start_map(self, m):
         c = self.cfg
@@ -369,11 +369,11 @@ class BattleEngine:
             return "map"
         return "stage"
 
-    # -------------------------------------------------------------- damage
+    # damage
 
     def _damage(self, atk, move_mult, elem, link):
         d = self.cfg["damage"]
-        reductions = 0.0  # passives ignored in v1
+        reductions = 0.0  # passive skills are not modeled
         raw = atk * move_mult * elem * link * (1.0 - reductions)
         return max(d["min_damage"], int(np.floor(raw + 0.5)))
 
@@ -393,7 +393,7 @@ class BattleEngine:
             return self.cfg["damage"]["move_mult"]["basic"]
         return unit.spec(kind)["mult"]
 
-    # -------------------------------------------------------- ally attacks
+    # ally attacks
 
     def _ally_hits(self, unit, kind, target, hits):
         """
@@ -471,7 +471,7 @@ class BattleEngine:
                            "raw": h["raw"], "dmg": h["dmg"], "elem": h["elem"], "killed": not e.alive})
         return dealt
 
-    # ------------------------------------------------------- enemy attacks
+    # enemy attacks
 
     def _hit_ally(self, src, ally, move_mult, kind, events, use_element=True, use_link=True):
         elem = self.element_mult(src.element, ally.element) if use_element else 1.0

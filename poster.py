@@ -5,7 +5,7 @@ A4 poster panels for the showcase, one sheet per panel, drawn straight from the 
     python poster.py --only 4     # one panel
 
 Writes posters/panel_<n>_<name>.pdf (for printing) and .png (preview).
-Big fonts on purpose: the sheets are read from a step or two away.
+The fonts are big because the sheets are read from a step or two away.
 """
 
 import argparse
@@ -45,7 +45,7 @@ def load(path):
     return json.loads(Path(path).read_text())
 
 
-# ----------------------------------------------------------------- sheet layout
+# sheet layout
 
 def sheet(num, title, lead):
     """A blank A4 sheet with the panel number, title and a short lead paragraph."""
@@ -158,7 +158,7 @@ def save(fig, num, name):
     return png
 
 
-# ----------------------------------------------------------------- panels
+# panels
 
 def panel_stalling(num=4):
     s = load(SETTINGS["stall_summary"])
@@ -218,11 +218,11 @@ def panel_title(num=1):
                              "strongest attacks. Players call it stalling."),
         ("The question", "My agents are rewarded only for damage dealt, damage taken and winning. Nothing in the "
                          "reward mentions chakra or stalling. Does a deep RL agent find the trick on its own, and "
-                         "is the trick really why it wins?"),
+                         "is the trick actually why it wins?"),
         ("Short answer", "Yes, and yes. Read left to right: the game, the method, the evidence, then the 9-map road."),
     ], width=72, fs=13.5, gap=0.02)
     tiles = [(f"{100 * ppo:.1f}%", f"of stages cleared by PPO\n(best rushing heuristic: {100 * greedy:.0f}%)"),
-             (f"{100 * forced:.0f}%", "win rate once we force\nthe agent not to stall"),
+             (f"{100 * forced:.0f}%", "win rate once the agent\nis forced not to stall"),
              (f"{100 * road9:.0f}%", f"of 9-map roads cleared\n({100 * road9_new:.0f}% on brand-new stages)")]
     for i, (big, small) in enumerate(tiles):
         stat_tile(fig, 0.07 + i * 0.29, 0.13, 0.27, 0.16, big, small)

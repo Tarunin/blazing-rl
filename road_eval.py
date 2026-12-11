@@ -63,7 +63,7 @@ ABLATION_NAMES = ["ppo_jitter", "ppo_jitter_noheal", "ppo_jitter_ckreset", "ppo_
                   "ppo_jitter_rel", "ppo_mixed_10M", "ppo_mixed_10M_ckreset"]
 
 
-# ----------------------------------------------------------------- playing
+# playing
 
 def road_cfg(run_dir, mode, loops):
     cfg = run_cfg(run_dir, mode)
@@ -159,7 +159,7 @@ def make_jobs(runs, baselines, modes, conditions, episodes, loops, out_dir, forc
     return jobs, todo
 
 
-# ----------------------------------------------------------------- aggregation
+# aggregation
 
 def seed_metrics(eps, loops):
     def avg(vals):
@@ -237,7 +237,7 @@ def write_tables(summary, modes, loops, out_dir, episodes):
     (out_dir / "summary.md").write_text("\n".join(lines), encoding="utf-8")
 
 
-# ----------------------------------------------------------------- plots
+# plots
 
 def _style_of(name):
     return {**ROAD_STYLE, **BASE_STYLE}.get(name, ("#8a8983", None))
